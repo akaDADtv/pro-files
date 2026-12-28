@@ -6,6 +6,8 @@ Download: https://akadad.live
 
 ## Version history
 
+alpha 00.00.02 - Dock, Settings & lock rules - 12.28.26
+
 alpha 00.00.01 - Build check & duplicate test - 11.27.26
 
 ## License
