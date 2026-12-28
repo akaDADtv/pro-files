@@ -109,7 +109,8 @@ QColor blend(const QColor &base, const QColor &over, double amount)
 QFont headingFont(int pixelSize)
 {
 	QFont font;
-	font.setFamilies({QStringLiteral("Roboto Condensed"), QStringLiteral("Arial Narrow"), QStringLiteral("Segoe UI")});
+	font.setFamilies(
+		{QStringLiteral("Roboto Condensed"), QStringLiteral("Arial Narrow"), QStringLiteral("Segoe UI")});
 	font.setPixelSize(pixelSize);
 	font.setBold(true);
 	return font;
@@ -464,13 +465,12 @@ void applyLock(bool profileChanged)
 void warnNewProfile(const QString &profile)
 {
 	const QString scenes = currentCollection();
-	QMessageBox::warning(
-		mainWindow(), QStringLiteral("Pro-Files"),
-		QStringLiteral("The new Profile \"%1\" is still using the Scene Collection \"%2\".\n\n"
-			       "Any change you make to your scenes now will change \"%2\".\n\n"
-			       "To give this Profile its own scenes, open Pro-Files Settings, duplicate a "
-			       "Scene Collection, and pick both in a Set.")
-			.arg(profile, scenes));
+	QMessageBox::warning(mainWindow(), QStringLiteral("Pro-Files"),
+			     QStringLiteral("The new Profile \"%1\" is still using the Scene Collection \"%2\".\n\n"
+					    "Any change you make to your scenes now will change \"%2\".\n\n"
+					    "To give this Profile its own scenes, open Pro-Files Settings, duplicate a "
+					    "Scene Collection, and pick both in a Set.")
+				     .arg(profile, scenes));
 }
 
 // Compares OBS's lists with what Pro-Files last saw, so Sets follow renames
@@ -1145,8 +1145,12 @@ public:
 
 		cards = new CardsView(cardsScroll);
 		cards->scroll = cardsScroll;
-		cards->onSetClicked = [](int index) { loadSet(index); };
-		cards->gear->onClick = [this]() { openSettings(); };
+		cards->onSetClicked = [](int index) {
+			loadSet(index);
+		};
+		cards->gear->onClick = [this]() {
+			openSettings();
+		};
 		cardsScroll->setWidget(cards);
 
 		settingsScroll = new QScrollArea(this);
@@ -1192,7 +1196,8 @@ public:
 			card->setClickable(!empty && !missing && !live);
 
 			if (missing)
-				card->setToolTip(QStringLiteral("Something in this Set is missing. Fix it in Settings."));
+				card->setToolTip(
+					QStringLiteral("Something in this Set is missing. Fix it in Settings."));
 			else if (empty)
 				card->setToolTip(QStringLiteral("Pick a Profile or Scenes for this Set in Settings."));
 			else if (live)
@@ -1219,6 +1224,8 @@ public:
 		settingsScroll->raise();
 		slide(QPoint(width(), 0), QPoint(0, 0), 280); // arrives from the right
 	}
+
+	QSize sizeHint() const override { return QSize(300, 220); }
 
 	void closeSettings()
 	{
@@ -1302,8 +1309,8 @@ private:
 
 		QFrame *frame = new QFrame(body);
 		frame->setObjectName(QStringLiteral("pfSet"));
-		frame->setStyleSheet(QStringLiteral("QFrame#pfSet { border-left: 4px solid %1; }")
-					     .arg(accentFor(index).name()));
+		frame->setStyleSheet(
+			QStringLiteral("QFrame#pfSet { border-left: 4px solid %1; }").arg(accentFor(index).name()));
 		QVBoxLayout *inside = new QVBoxLayout(frame);
 		inside->setContentsMargins(8, 5, 6, 6);
 		inside->setSpacing(4);
@@ -1456,8 +1463,9 @@ private:
 						    : duplicateCollection(from, wanted, error);
 			syncLists(false);
 			if (!ok)
-				QMessageBox::warning(mainWindow(), QStringLiteral("Pro-Files"),
-						     QStringLiteral("Could not duplicate \"%1\".\n\n%2").arg(from, error));
+				QMessageBox::warning(
+					mainWindow(), QStringLiteral("Pro-Files"),
+					QStringLiteral("Could not duplicate \"%1\".\n\n%2").arg(from, error));
 			rebuildSoon();
 		});
 	}
@@ -1469,6 +1477,7 @@ private:
 
 		QWidget *body = new QWidget();
 		body->setObjectName(QStringLiteral("pfSettings"));
+		body->setAttribute(Qt::WA_StyledBackground, true);
 		body->setStyleSheet(QString::fromLatin1(kSettingsStyle));
 
 		QVBoxLayout *column = new QVBoxLayout(body);
